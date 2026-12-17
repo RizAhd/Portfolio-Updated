@@ -1,7 +1,8 @@
-import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'framer-motion';
-import { useEffect, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { useEffect, useRef, useState } from 'react';
 import { contact, navLinks, profile } from '@/data/portfolio';
 import { WhatsappIcon } from '@/components/brand-icons';
+import { useActiveSection } from '@/hooks/use-active-section';
 import type { Theme } from '@/hooks/use-theme';
 import { Logo } from './logo';
 import { ThemeSwitch } from './theme-switch';
@@ -9,96 +10,74 @@ import { EASE } from './motion';
 
 const CV = { href: '/Riflan_Mohamed_CV_AI_Engineer.pdf', file: 'Riflan_Mohamed_CV_AI_Engineer.pdf' };
 
+const menu = [...navLinks, { label: 'Contact', href: '#contact' }];
+const sections = menu.map((link) => link.href);
+
 interface NavProps {
   theme: Theme;
   onToggleTheme: () => void;
 }
 
-/** Floating pill navigation; folds into an "available for work" pill once you scroll (always, on phones). */
+/** Floating pill navigation that marks the section on screen; phones get a drop-down menu. */
 export const Nav = ({ theme, onToggleTheme }: NavProps) => {
   const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-  const [peek, setPeek] = useState(false);
-  const compact = scrolled && !peek;
-  const { scrollY } = useScroll();
-  useMotionValueEvent(scrollY, 'change', (y) => setScrolled(y > 80));
+  const phoneRef = useRef<HTMLDivElement>(null);
+  const active = useActiveSection(sections);
 
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
+    const onOutside = (e: PointerEvent) => !phoneRef.current?.contains(e.target as Node) && setOpen(false);
     window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
+    window.addEventListener('pointerdown', onOutside);
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      window.removeEventListener('pointerdown', onOutside);
+    };
   }, [open]);
 
   return (
     <header className="fixed inset-x-0 top-4 z-50 flex justify-center px-4 sm:top-5">
-      {/* Desktop: full menu at the top; after scrolling it folds into an "available" pill that reopens on hover */}
       <motion.nav
-        layout
         aria-label="Primary"
-        onMouseEnter={() => setPeek(true)}
-        onMouseLeave={() => setPeek(false)}
-        onFocus={() => setPeek(true)}
-        onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && setPeek(false)}
         initial={{ y: -30, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.6, ease: EASE, layout: { duration: 0.45, ease: EASE } }}
-        style={{ borderRadius: 999 }}
-        className="hidden items-center gap-1 overflow-hidden border border-line bg-nav p-1.5 shadow-lg shadow-black/5 backdrop-blur-xl md:flex"
+        transition={{ duration: 0.6, ease: EASE }}
+        className="hidden items-center gap-1 rounded-full border border-line bg-nav p-1.5 shadow-lg shadow-black/5 backdrop-blur-xl md:flex"
       >
-        <motion.a layout="position" href="#home" className="shrink-0" aria-label={`${profile.name}, home`}>
+        <a href="#home" className="mr-2 shrink-0" aria-label={`${profile.name}, home`}>
           <span className="grid size-9 place-items-center rounded-full bg-inverse text-inverse-ink">
             <Logo aria-hidden="true" className="h-4 w-auto" />
           </span>
-        </motion.a>
-        <AnimatePresence mode="popLayout" initial={false}>
-          {compact ? (
-            <motion.a
-              key="status"
-              href="#contact"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.2 }}
-              className="flex items-center gap-2 pr-4 pl-3 text-sm whitespace-nowrap text-ink-soft"
-            >
-              {profile.status}
-              <span className="size-2 rounded-full bg-emerald-500" aria-hidden="true" />
-            </motion.a>
-          ) : (
-            <motion.div
-              key="links"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.2 }}
-              className="ml-3 flex items-center gap-1"
-            >
-              {navLinks.map((link) => (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  className="rounded-full px-3 py-2 text-sm whitespace-nowrap text-ink-soft transition-colors hover:text-ink"
-                >
-                  {link.label}
-                </a>
-              ))}
-              <a
-                href="#contact"
-                className="ml-4 rounded-full bg-inverse px-6 py-2.5 text-sm font-medium whitespace-nowrap text-inverse-ink transition-transform hover:-translate-y-px"
-              >
-                Contact
-              </a>
-            </motion.div>
-          )}
-        </AnimatePresence>
-        <motion.span layout="position" className="ml-1 flex items-center pr-1.5">
+        </a>
+        {navLinks.map((link) => (
+          <a
+            key={link.href}
+            href={link.href}
+            aria-current={active === link.href ? 'location' : undefined}
+            className={`rounded-full px-4 py-2 text-sm whitespace-nowrap transition-colors ${
+              active === link.href ? 'bg-brand/10 font-medium text-brand' : 'text-ink-soft hover:text-ink'
+            }`}
+          >
+            {link.label}
+          </a>
+        ))}
+        <a
+          href="#contact"
+          aria-current={active === '#contact' ? 'location' : undefined}
+          className={`mx-2 rounded-full px-6 py-2.5 text-sm font-medium whitespace-nowrap transition-colors ${
+            active === '#contact' ? 'bg-brand text-brand-ink' : 'bg-inverse text-inverse-ink'
+          }`}
+        >
+          Contact
+        </a>
+        <span className="flex items-center pr-1.5">
           <ThemeSwitch theme={theme} onToggle={onToggleTheme} />
-        </motion.span>
+        </span>
       </motion.nav>
 
       {/* Phones */}
-      <div className="w-full max-w-sm md:hidden">
+      <div ref={phoneRef} className="w-full max-w-sm md:hidden">
         <div className="flex items-center gap-2.5 rounded-full border border-line bg-nav p-1.5 shadow-lg shadow-black/5 backdrop-blur-xl">
           <a href="#home" aria-label={`${profile.name}, home`} onClick={() => setOpen(false)}>
             <span className="grid size-10 place-items-center rounded-full bg-inverse text-inverse-ink">
@@ -141,12 +120,15 @@ export const Nav = ({ theme, onToggleTheme }: NavProps) => {
               transition={{ duration: 0.3, ease: EASE }}
               className="mt-2 rounded-3xl border border-line bg-nav p-3 shadow-xl shadow-black/10 backdrop-blur-xl"
             >
-              {[...navLinks, { label: 'Contact', href: '#contact' }].map((link) => (
+              {menu.map((link) => (
                 <a
                   key={link.href}
                   href={link.href}
                   onClick={() => setOpen(false)}
-                  className="block rounded-2xl px-4 py-3 font-display-caps text-2xl text-ink transition-colors hover:bg-soft"
+                  aria-current={active === link.href ? 'location' : undefined}
+                  className={`block rounded-2xl px-4 py-3 font-display-caps text-2xl transition-colors hover:bg-soft ${
+                    active === link.href ? 'text-brand' : 'text-ink'
+                  }`}
                 >
                   {link.label}
                 </a>

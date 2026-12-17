@@ -1,4 +1,5 @@
 import { animate, motion, useInView, useReducedMotion } from 'framer-motion';
+import { MoveRight } from 'lucide-react';
 import { useEffect, useRef, useState, type ComponentProps, type ReactNode } from 'react';
 import { cn } from '@/lib/utils';
 import { EASE } from './motion';
@@ -39,6 +40,14 @@ export const SectionHeader = ({ title, intro, className }: SectionHeaderProps) =
     <h2 className="font-display-caps text-[clamp(2.75rem,6vw,4.25rem)] font-semibold text-ink">{title}</h2>
     {intro ? <p className="mt-4 max-w-md text-[15px] leading-relaxed text-ink-soft">{intro}</p> : null}
   </Reveal>
+);
+
+/** Phones only: says that the row below swipes sideways. */
+export const SwipeHint = ({ children, className }: { children: ReactNode; className?: string }) => (
+  <p className={cn('mb-3 flex items-center gap-2 text-sm text-muted-ink sm:hidden', className)}>
+    {children}
+    <MoveRight aria-hidden="true" className="size-4 text-brand" />
+  </p>
 );
 
 const pillClass =

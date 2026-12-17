@@ -1,7 +1,8 @@
 import { motion } from 'framer-motion';
 import type { ReactNode } from 'react';
 import { processSteps } from '@/data/portfolio';
-import { Container, SectionHeader } from './primitives';
+import { Container, SectionHeader, SwipeHint } from './primitives';
+import { SWIPE_ITEM, SWIPE_ROW } from './swipe';
 import { EASE } from './motion';
 
 type Tone = 'inverse' | 'brand' | 'soft';
@@ -94,32 +95,34 @@ const RoadmapTile = () => (
   </div>
 );
 
+/** The illustrated tiles are extra decoration, so phones get the five steps only. */
 const cells: { node: ReactNode; className?: string }[] = [
   { node: <StepCard index={0} tone="inverse" /> },
-  { node: <RoadmapTile /> },
+  { node: <RoadmapTile />, className: 'max-sm:hidden' },
   { node: <StepCard index={1} tone="brand" /> },
-  { node: <CodeTile /> },
+  { node: <CodeTile />, className: 'max-sm:hidden' },
   { node: <StepCard index={2} tone="soft" />, className: 'sm:col-span-2' },
   { node: <StepCard index={3} tone="brand" /> },
   { node: <StepCard index={4} tone="inverse" /> },
-  { node: <TerminalTile /> },
+  { node: <TerminalTile />, className: 'max-sm:hidden' },
 ];
 
 export const Process = () => (
-  <section id="process" className="scroll-mt-24 py-24 md:py-32">
+  <section id="process" className="scroll-mt-9 py-16 sm:scroll-mt-1 sm:py-24 md:-scroll-mt-4 md:py-32">
     <Container>
       <SectionHeader
         title="Build with strategy and craft"
         intro="My process blends planning and engineering to tackle real problems and ship software that holds up."
       />
-      <ul className="mt-12 grid auto-rows-[minmax(16rem,auto)] gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <SwipeHint className="mt-8">Swipe through the {processSteps.length} steps</SwipeHint>
+      <ul className={`grid auto-rows-[minmax(16rem,auto)] gap-4 sm:mt-12 sm:grid-cols-2 lg:grid-cols-3 ${SWIPE_ROW}`}>
         {cells.map((cell, i) => (
           <motion.li
             key={i}
-            className={cell.className}
+            className={`${SWIPE_ITEM} ${cell.className ?? ''}`}
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-40px' }}
+            viewport={{ once: true }}
             transition={{ duration: 0.7, delay: (i % 3) * 0.08, ease: EASE }}
           >
             {cell.node}

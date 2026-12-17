@@ -9,7 +9,7 @@ export const Faq = () => {
   const [open, setOpen] = useState<number | null>(0);
 
   return (
-    <section id="faq" className="scroll-mt-24 py-24 md:py-32">
+    <section id="faq" className="scroll-mt-9 py-16 sm:scroll-mt-1 sm:py-24 md:-scroll-mt-4 md:py-32">
       <Container className="grid gap-12 md:grid-cols-[2fr_3fr] md:gap-16">
         <SectionHeader
           title="Frequently asked questions"

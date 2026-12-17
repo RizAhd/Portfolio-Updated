@@ -10,7 +10,7 @@ export const Services = () => {
   const [active, setActive] = useState(0);
 
   return (
-    <section id="services" className="scroll-mt-24 py-24 md:py-32">
+    <section id="services" className="scroll-mt-9 py-16 sm:scroll-mt-1 sm:py-24 md:-scroll-mt-4 md:py-32">
       <Container>
         <div className="lg:ml-auto lg:w-1/2 lg:pl-8">
           <SectionHeader

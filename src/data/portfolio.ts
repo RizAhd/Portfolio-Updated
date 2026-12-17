@@ -3,7 +3,12 @@ export interface Project {
   title: string;
   description: string;
   stack: string[];
-  repo: string;
+  /** Public source; client and company work has none. */
+  repo?: string;
+  /** Live site, used as the card's link when there is one. */
+  live?: string;
+  /** Short status line, e.g. a client project in daily use. */
+  note?: string;
   /** Category pill shown on the project card. */
   tag: string;
   /** Shown as a full-width card in the home page's featured stack. */
@@ -26,6 +31,7 @@ export interface EducationItem {
   qualification: string;
   institution: string;
   period: string;
+  note?: string;
 }
 
 export interface LanguageItem {
@@ -37,23 +43,28 @@ export interface LanguageItem {
 export interface CertificationItem {
   title: string;
   issuer: string;
-  /** Omitted when the certificate itself carries no issue date. */
-  date?: string;
-  image: string;
+  date: string;
+  /** Scan of the certificate; without one the card shows the issuer instead. */
+  image?: string;
+  credentialId?: string;
 }
 
 export const profile = {
   name: 'Riflan Mohamed',
-  title: 'Software Engineer & AI Developer',
+  title: 'Software Engineer & AI Engineer',
   tagline: 'Software Engineer · AI Engineer',
   status: 'Available for Work',
   year: '2026',
-  photo: '/riflan-portrait.webp',
-  location: 'Sri Lanka',
+  photos: {
+    hero: '/riflan-portrait-cutout.webp',
+    about: '/riflan-about.webp',
+    contact: '/riflan-contact.webp',
+  },
+  location: 'Colombo, Sri Lanka',
   shortBio:
-    'I build scalable, data-driven applications and intelligent AI solutions, blending full-stack engineering with machine learning and real-time systems.',
+    'Software engineer and AI engineer based in Colombo, building and shipping full-stack web, mobile and AI products for clients.',
   about:
-    "Aspiring Software Engineering Intern and AI enthusiast with strong expertise in Java, JavaScript, PHP, and Python, complemented by experience in React, React Native, and full-stack development. I specialize in building scalable, data-driven applications, developing AI solutions using Flask, OpenAI, and Pinecone, and implementing real-time systems with WebSockets. I'm familiar with databases, REST APIs, Git/GitHub, and modern development tooling. I also build AI automation workflows with n8n, Zapier & Make, and bring a strong problem-solving mindset with an eagerness to contribute to impactful projects in AI, Machine Learning, and innovative technologies.",
+    'I have over a year of freelance experience shipping client projects end to end, from an offline point-of-sale desktop app to an Android construction app and company websites. Right now I am an AI Engineer at Innov8Smart (remote, Liverpool, UK), building AI agents and automation for a live event management platform.',
 } as const;
 
 export const contact = {
@@ -73,18 +84,96 @@ export const navLinks = [
 export const projects: Project[] = [
   {
     no: '01',
+    tag: 'AI & Automation',
+    featured: true,
+    title: 'Event Management System',
+    description:
+      'Live platform where organisers publish events, sell tickets, check guests in by QR scan and receive payouts. I build its automation workflows and AI agents at Innov8Smart.',
+    stack: ['n8n', 'Zapier', 'Make', 'OpenAI', 'LLM APIs'],
+    live: 'https://quickevents.innov8smart.com',
+    note: 'Ongoing at Innov8Smart',
+  },
+  {
+    no: '02',
+    tag: 'Desktop App',
+    featured: true,
+    title: 'SJD Shop System',
+    description:
+      'Fully offline point-of-sale app for a hardware and agro-chemicals shop: billing, credit customers, stock, reports and receipts, with audit trails, automatic backups and a self-updating installer.',
+    stack: ['Electron', 'React', 'TypeScript', 'Node.js', 'Fastify', 'SQL Server', 'PowerShell', 'Tailwind CSS'],
+    note: 'Client project, in daily use',
+  },
+  {
+    no: '03',
+    tag: 'Mobile App',
+    featured: true,
+    title: 'Bluemoon Site: Construction App',
+    description:
+      'Offline-first Android app for a construction company to track projects, expenses, wages, tools and quotations, with encrypted Google Drive backups, letterhead PDFs, three languages and 3,000+ tests.',
+    stack: ['React Native', 'Expo', 'TypeScript', 'SQLite', 'GitHub Actions'],
+    repo: 'https://github.com/RizAhd/Bluemoon-Engineering-App',
+    note: 'Client project',
+  },
+  {
+    no: '04',
+    tag: 'AI Agents',
+    featured: true,
+    title: 'TripWeaver: Travel Assistant',
+    description:
+      'LangGraph multi-agent system that routes each request by intent to hotel, flight, weather and general-knowledge agents through three MCP servers. Served with FastAPI and deployed with Docker on Render.',
+    stack: ['Python', 'FastAPI', 'LangGraph', 'MCP', 'OpenAI', 'Docker', 'Render'],
+    repo: 'https://github.com/RizAhd/TripWeaver-Stemlink',
+  },
+  {
+    no: '05',
     tag: 'AI Assistant',
     featured: true,
     title: 'Loki: AI Voice Assistant',
     description:
-      'Hands-free, wake-word voice assistant for Windows. Speech is transcribed, reasoned over by Claude with live MCP tool access, and spoken back, all driving a real-time browser waveform. Multilingual (English, Sinhala, Tamil).',
-    stack: ['Python', 'Claude', 'MCP', 'LiveKit', 'OpenAI', 'FastMCP', 'WebSocket', 'aiohttp'],
+      'Wake-word voice assistant for Windows that transcribes speech, reasons over it with Claude and live MCP tools, and streams a real-time browser waveform. Works in English, Sinhala and Tamil.',
+    stack: ['Python', 'Claude', 'MCP', 'FastMCP', 'LiveKit', 'OpenAI', 'WebSocket', 'aiohttp'],
     repo: 'https://github.com/RizAhd/Loki-AI-Personal-Assitant',
   },
   {
-    no: '02',
+    no: '06',
+    tag: 'Website',
+    title: 'Bluemoon Engineering',
+    description:
+      '25-page, mobile-first website for a CIDA-registered construction company, with project pages, a gallery, quote forms and light and dark themes, deployed through GitHub Actions.',
+    stack: ['Next.js', 'React', 'TypeScript', 'CSS', 'GitHub Actions'],
+    live: 'https://bluemoonengineering.lk',
+    note: 'Client project',
+  },
+  {
+    no: '07',
+    tag: 'AI Automation',
+    title: 'AI Social Media Manager',
+    description:
+      'Automation that researches topics with Claude, writes captions and hashtags for each platform, posts to several at once, replies to comments and flags negative ones using sentiment analysis.',
+    stack: ['n8n', 'Docker', 'Claude API', 'OpenAI API', 'Meta API', 'REST APIs'],
+  },
+  {
+    no: '08',
+    tag: 'Website',
+    title: 'Mr Adventure Tours',
+    description:
+      'Production marketing website for a Sri Lankan tours and rentals business, with WhatsApp booking.',
+    stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Framer Motion', 'GitHub Pages'],
+    live: 'https://mradventure.lk',
+    note: 'Client project',
+  },
+  {
+    no: '09',
+    tag: 'Web App',
+    title: 'Booksy: Online Book Marketplace',
+    description:
+      'Full-stack book marketplace with account management, listings, filters with pagination, order history and PayHere sandbox checkout.',
+    stack: ['Java', 'Servlets', 'Hibernate', 'MySQL', 'HTML', 'CSS', 'JavaScript'],
+    repo: 'https://github.com/RizAhd/Booksy',
+  },
+  {
+    no: '10',
     tag: 'Mobile App',
-    featured: true,
     title: 'Replate: Food Rescue App',
     description:
       'Complete full-stack, Firebase-connected food-rescue platform connecting surplus food with people in need.',
@@ -92,9 +181,8 @@ export const projects: Project[] = [
     repo: 'https://github.com/RizAhd/Replate',
   },
   {
-    no: '03',
+    no: '11',
     tag: 'Full-Stack',
-    featured: true,
     title: 'PingMe: Real-Time Chat',
     description:
       'Full-stack real-time chat application with authentication and WebSocket messaging across web & mobile.',
@@ -102,7 +190,16 @@ export const projects: Project[] = [
     repo: 'https://github.com/RizAhd/PingMe-Real-time-Chat-Application',
   },
   {
-    no: '04',
+    no: '12',
+    tag: 'AI Chatbot',
+    title: 'Medi Guide Chatbot',
+    description:
+      'AI medical assistant for symptom checking, real-time conversational guidance, and personalized recommendations.',
+    stack: ['Python', 'Flask', 'OpenAI', 'NLP', 'Pinecone'],
+    repo: 'https://github.com/RizAhd/Medi-Guide-Chat-Bot',
+  },
+  {
+    no: '13',
     tag: 'AI Research',
     title: 'Universal Research Assistant',
     description:
@@ -111,17 +208,7 @@ export const projects: Project[] = [
     repo: 'https://github.com/RizAhd/reasearch-asistant',
   },
   {
-    no: '05',
-    tag: 'AI Chatbot',
-    featured: true,
-    title: 'Medi Guide Chatbot',
-    description:
-      'AI medical assistant for symptom checking, real-time conversational guidance, and personalized recommendations.',
-    stack: ['Python', 'Flask', 'OpenAI', 'NLP', 'Pinecone'],
-    repo: 'https://github.com/RizAhd/Medi-Guide-Chat-Bot',
-  },
-  {
-    no: '06',
+    no: '14',
     tag: 'Mobile App',
     title: 'Qiera: Real Estate App',
     description:
@@ -130,7 +217,7 @@ export const projects: Project[] = [
     repo: 'https://github.com/RizAhd/Qiera',
   },
   {
-    no: '07',
+    no: '15',
     tag: 'Mobile App',
     title: 'Cinemax: Movie App',
     description:
@@ -139,7 +226,7 @@ export const projects: Project[] = [
     repo: 'https://github.com/RizAhd/cinemax-movie-app',
   },
   {
-    no: '08',
+    no: '16',
     tag: 'Machine Learning',
     title: 'Heart Disease Prediction',
     description:
@@ -148,16 +235,7 @@ export const projects: Project[] = [
     repo: 'https://github.com/RizAhd/Heart-Disease-Prediction',
   },
   {
-    no: '09',
-    tag: 'Web App',
-    title: 'Booksy: Java Web App',
-    description:
-      'Java web application with Servlets & Hibernate, a MySQL backend, and PayHere payment integration.',
-    stack: ['Java', 'Servlets', 'Hibernate', 'MySQL', 'PayHere', 'HTML', 'CSS'],
-    repo: 'https://github.com/RizAhd/Booksy',
-  },
-  {
-    no: '10',
+    no: '17',
     tag: 'Website',
     title: 'Bluemoon Private Limited',
     description:
@@ -166,7 +244,7 @@ export const projects: Project[] = [
     repo: 'https://github.com/RizAhd/Bluemoon-Private-limited-Website',
   },
   {
-    no: '11',
+    no: '18',
     tag: 'Full-Stack',
     title: 'Momento: To-Do App',
     description: 'Full-stack productivity to-do application with a relational backend.',
@@ -174,7 +252,7 @@ export const projects: Project[] = [
     repo: 'https://github.com/RizAhd/momento-todo-app',
   },
   {
-    no: '12',
+    no: '19',
     tag: 'Desktop App',
     title: 'Z Gen Cinema Reservation',
     description:
@@ -187,44 +265,54 @@ export const projects: Project[] = [
 export const skillGroups: SkillGroup[] = [
   {
     category: 'Programming Languages',
-    items: ['Java', 'JavaScript', 'TypeScript', 'PHP', 'Python', 'HTML', 'CSS'],
+    items: ['JavaScript', 'TypeScript', 'Python', 'Java', 'Kotlin', 'PHP', 'SQL', 'HTML', 'CSS'],
   },
   {
-    category: 'Frameworks & Libraries',
-    items: ['React', 'React Native', 'Flask', 'Tailwind CSS', 'REST APIs', 'Node.js'],
+    category: 'Frontend',
+    items: ['React', 'Next.js', 'React Native', 'Expo', 'Tailwind CSS', 'Framer Motion', 'Responsive UI'],
   },
   {
-    category: 'AI & Data Science',
-    items: ['Machine Learning', 'NLP', 'RAG Chatbots', 'OpenAI', 'Pinecone', 'Pandas', 'NumPy', 'Matplotlib', 'Seaborn'],
+    category: 'Backend',
+    items: ['Node.js', 'Fastify', 'FastAPI', 'Flask', 'Java (Servlets, Hibernate)', 'REST APIs', 'WebSocket', 'Socket.io', 'aiohttp', 'Authentication'],
   },
   {
-    category: 'Databases & Tools',
-    items: ['MySQL', 'Appwrite', 'Git / GitHub', 'NetBeans', 'VS Code'],
+    category: 'Databases',
+    items: ['SQL Server', 'MySQL', 'Firebase', 'Appwrite', 'Pinecone'],
   },
   {
-    category: 'Real-Time & Networking',
-    items: ['WebSocket', 'Real-Time Apps'],
+    category: 'DevOps & Tools',
+    items: ['Docker', 'GitHub Actions', 'Linux', 'Git / GitHub', 'Render', 'GitHub Pages', 'Android Studio', 'VS Code'],
   },
   {
-    category: 'AI Automation',
-    items: ['n8n', 'Zapier', 'Make', 'Workflow Automation', 'API Orchestration'],
-  },
-  {
-    category: 'Other Skills',
-    items: ['IoT Basics', 'Mobile App Dev', 'Full-Stack Dev', 'Responsive UI', 'API Integration'],
+    category: 'AI & Automation',
+    items: ['OpenAI', 'Claude', 'Claude Code', 'LangGraph', 'MCP', 'RAG', 'n8n', 'Zapier', 'Make'],
   },
 ];
 
 export const experience: ExperienceItem[] = [
   {
-    role: 'AI Automation Engineer Intern',
-    company: 'Innov8Smart',
-    period: 'Feb 2026 – Present',
+    role: 'AI Engineer',
+    company: 'Innov8Smart, Liverpool, UK (Remote)',
+    period: 'Oct 2026 – Present',
     points: [
-      'Building AI-powered automation workflows using n8n, Zapier, and Make to streamline repetitive business processes.',
-      'Automating marketing operations (lead capture, email/social campaigns and CRM sync) with AI-driven content and decisioning.',
-      'Integrating AI tools and APIs (LLMs, OpenAI) into workflows for smart routing, summarization, and data enrichment.',
-      'Researching and evaluating AI tools and automation platforms to design efficient, scalable solutions for the team.',
+      'Building AI agents and automation for a live event management platform: event publishing, ticket sales, QR check-in and organiser payouts.',
+      'Integrating third-party and LLM APIs (OpenAI, Claude) for smart routing, summarisation and data enrichment.',
+      'Building n8n, Zapier and Make workflows for lead capture, email and social campaigns, and CRM sync.',
+    ],
+  },
+  {
+    role: 'AI Engineer Intern',
+    company: 'Innov8Smart, Liverpool, UK (Remote)',
+    period: 'Feb 2026 – Oct 2026',
+    points: [],
+  },
+  {
+    role: 'Freelance Software Engineer',
+    company: 'Self-employed, Colombo',
+    period: 'Oct 2025 – Present',
+    points: [
+      'Shipped client projects end to end for Sri Lankan businesses: an offline point-of-sale desktop app, an Android construction app and two company websites.',
+      'Handled requirements, full-stack development, testing, deployment and ongoing support.',
     ],
   },
 ];
@@ -233,7 +321,7 @@ export const education: EducationItem[] = [
   {
     qualification: 'BSc (Hons) Software Engineering',
     institution: 'Birmingham City University',
-    period: '2022 – 2026',
+    period: '2025 – 2026',
   },
   {
     qualification: 'Diploma in Machine Learning & AI',
@@ -241,33 +329,34 @@ export const education: EducationItem[] = [
     period: '2025 – 2026',
   },
   {
-    qualification: 'Diploma in English',
-    institution: 'ESOFT',
+    qualification: 'Level 5 Higher Diploma in Software Engineering',
+    institution: 'Skills and Education Group Awards, UK',
     period: '2024 – 2025',
+    note: 'Distinction in 6 of 9 units, including Software Testing and Quality Assurance and Object Oriented Design Patterns.',
+  },
+  {
+    qualification: 'Diploma in English',
+    institution: 'ESOFT Metro Campus',
+    period: '2024 – 2025',
+    note: 'Overall grade: Distinction.',
+  },
+  {
+    qualification: 'Level 4 Diploma in Software Engineering',
+    institution: 'Skills and Education Group Awards, UK',
+    period: '2022 – 2023',
+    note: 'Distinction in 5 of 10 units, including Software Project and Object Oriented Programming Concepts.',
   },
 ];
 
 export const languages: LanguageItem[] = [
   { name: 'Tamil', level: 'Native', percent: 100 },
-  { name: 'English', level: 'Conversational', percent: 80 },
+  { name: 'English', level: 'Professional', percent: 90 },
   { name: 'Sinhala', level: 'Conversational', percent: 80 },
 ];
 
-// Transcribed from the source certificates in /public/certificates.
-// Newest first; entries without a `date` carry no issue date on the artwork.
+// Strongest first. Very short or unrelated courses are left out on purpose.
+// The first four show before "See all".
 export const certifications: CertificationItem[] = [
-  {
-    title: 'AI Engineering Bootcamp',
-    issuer: 'STEMLink',
-    date: 'Aug 2026',
-    image: '/certificates/1.jpg',
-  },
-  {
-    title: 'AWS Cloud Practitioner (CLF-C02)',
-    issuer: 'DataCamp',
-    date: 'Aug 2026',
-    image: '/certificates/2.jpg',
-  },
   {
     title: 'AI Engineer for Developers Associate',
     issuer: 'DataCamp',
@@ -275,25 +364,75 @@ export const certifications: CertificationItem[] = [
     image: '/certificates/3.jpg',
   },
   {
-    title: 'The AI Filmmaking Pipeline',
-    issuer: 'Higgsfield Academy',
-    date: 'Jul 2026',
-    image: '/certificates/4.jpg',
+    title: 'Essentials Automation Certification',
+    issuer: 'Automation Anywhere',
+    date: 'Nov 2026',
+    credentialId: '201111046',
+  },
+  {
+    title: 'AI Engineering Bootcamp (High Achiever)',
+    issuer: 'STEM Link',
+    date: 'Aug 2026',
+    image: '/certificates/1.jpg',
+  },
+  {
+    title: 'OCI 2024 Foundations Associate',
+    issuer: 'Oracle',
+    date: 'Feb 2025',
+    image: '/certificates/10.jpg',
+  },
+  {
+    title: 'OCI 2024 AI Foundations Associate',
+    issuer: 'Oracle',
+    date: 'Feb 2025',
+  },
+  {
+    title: 'Diploma in Data Science & Machine Learning',
+    issuer: 'Skill Development Council Canada',
+    date: 'Aug 2026',
+    credentialId: '3026313',
+  },
+  {
+    title: 'AI Fluency: Framework and Foundations',
+    issuer: 'Anthropic',
+    date: 'Nov 2026',
+    credentialId: 'c06fbeae439b3a1c5ee7e4590c9f9414',
   },
   {
     title: 'Claude Code 101',
     issuer: 'Anthropic',
+    date: 'Jun 2026',
     image: '/certificates/6.jpg',
   },
   {
-    title: 'Claude 101',
-    issuer: 'Anthropic',
-    image: '/certificates/7.jpg',
+    title: 'AWS Cloud Practitioner (CLF-C02) Course',
+    issuer: 'DataCamp',
+    date: 'Aug 2026',
+    image: '/certificates/2.jpg',
   },
   {
     title: 'n8n Course Level 1',
     issuer: 'n8n',
+    date: 'Jun 2026',
     image: '/certificates/5.jpg',
+  },
+  {
+    title: 'Building Effective Human-Agent Teams (beta)',
+    issuer: 'Anthropic',
+    date: 'Nov 2026',
+    credentialId: 'ad63aadff08661d46f20dd98220404a9',
+  },
+  {
+    title: 'AI Capabilities and Limitations',
+    issuer: 'Anthropic',
+    date: 'Nov 2026',
+    credentialId: 'e1eaae02a2e31c0f4c41e0800d7df1cc',
+  },
+  {
+    title: 'Introduction to AI Agents',
+    issuer: 'DataCamp',
+    date: 'Nov 2026',
+    credentialId: '93d3e2b5993a2a2778c4d0a8199e3f25242b25a6',
   },
   {
     title: 'Intermediate Machine Learning',
@@ -302,24 +441,30 @@ export const certifications: CertificationItem[] = [
     image: '/certificates/8.jpg',
   },
   {
+    title: 'Exploratory Data Analysis for Machine Learning',
+    issuer: 'Coursera',
+    date: 'Jul 2025',
+  },
+  {
+    title: 'The AI Filmmaking Pipeline',
+    issuer: 'Higgsfield Academy',
+    date: 'Jul 2026',
+    image: '/certificates/4.jpg',
+  },
+  {
+    title: 'Claude 101',
+    issuer: 'Anthropic',
+    date: 'Apr 2026',
+    image: '/certificates/7.jpg',
+  },
+  {
     title: 'Intro to Machine Learning',
     issuer: 'Kaggle',
     date: 'Dec 2025',
     image: '/certificates/9.jpg',
   },
-  {
-    title: 'OCI Foundations Associate',
-    issuer: 'Oracle',
-    date: '2024',
-    image: '/certificates/10.jpg',
-  },
 ];
 
-export const stats = [
-  { value: '8', label: 'Languages' },
-  { value: '12', label: 'Projects' },
-  { value: '10', label: 'Certifications' },
-];
 export interface Service {
   title: string;
   description: string;
@@ -330,26 +475,26 @@ export const services: Service[] = [
   {
     title: 'AI & Machine Learning',
     description:
-      'RAG chatbots, NLP assistants and predictive models, from data prep in Pandas to production answers grounded in your own sources.',
-    tools: ['Python', 'OpenAI', 'Pinecone', 'Flask', 'scikit-learn', 'Pandas'],
+      'Multi-agent systems, RAG chatbots and voice assistants that use live tools and answer from your own sources.',
+    tools: ['Python', 'Claude', 'OpenAI', 'LangGraph', 'MCP', 'Pinecone', 'FastAPI'],
   },
   {
     title: 'Full-Stack Development',
     description:
-      'Typed, maintainable web apps with clean REST APIs, real-time features over WebSockets and relational data underneath.',
-    tools: ['React', 'TypeScript', 'Node.js', 'Java', 'MySQL', 'WebSocket'],
+      'Company websites, web apps and offline desktop software, with clean REST APIs, authentication, testing and deployment handled end to end.',
+    tools: ['React', 'Next.js', 'TypeScript', 'Node.js', 'Fastify', 'SQL Server', 'Docker'],
   },
   {
     title: 'Mobile Apps',
     description:
-      'Cross-platform and native Android apps with polished, responsive UI, authentication and cloud-backed data.',
-    tools: ['React Native', 'Expo', 'Kotlin', 'Firebase', 'Appwrite'],
+      'Cross-platform and native Android apps, including offline-first ones that keep working without a connection and back up to the cloud.',
+    tools: ['React Native', 'Expo', 'Kotlin', 'SQLite', 'Firebase', 'Appwrite'],
   },
   {
     title: 'AI Automation',
     description:
       'Workflows that take repetitive work off your team: lead capture, CRM sync, AI summarisation and smart routing.',
-    tools: ['n8n', 'Zapier', 'Make', 'OpenAI', 'API Orchestration'],
+    tools: ['n8n', 'Zapier', 'Make', 'OpenAI', 'Claude'],
   },
 ];
 
@@ -357,8 +502,10 @@ const DEVICON = 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons';
 
 export interface Tool {
   name: string;
-  /** Logo URL; tools without a public logo get a lettered tile. */
+  /** Logo URL; tools without a public logo get a drawn icon in the tech stack. */
   icon?: string;
+  /** Dark artwork that has to be lightened on the dark theme. */
+  dark?: boolean;
 }
 
 export interface ToolGroup {
@@ -379,6 +526,7 @@ export const techGroups: ToolGroup[] = [
       { name: 'TypeScript', icon: dev('typescript') },
       { name: 'PHP', icon: dev('php') },
       { name: 'Kotlin', icon: dev('kotlin') },
+      { name: 'SQL' },
       { name: 'HTML5', icon: dev('html5') },
       { name: 'CSS3', icon: dev('css3') },
     ],
@@ -387,9 +535,12 @@ export const techGroups: ToolGroup[] = [
     category: 'Frontend & Mobile',
     tools: [
       { name: 'React', icon: dev('react') },
+      { name: 'Next.js', icon: dev('nextjs'), dark: true },
       { name: 'React Native', icon: dev('react') },
-      { name: 'Expo', icon: dev('expo') },
+      { name: 'Expo', icon: dev('expo'), dark: true },
       { name: 'Tailwind CSS', icon: dev('tailwindcss') },
+      { name: 'Framer Motion', icon: `${SI}/framer` },
+      { name: 'Electron', icon: dev('electron') },
       { name: 'NativeWind' },
       { name: 'Android Studio', icon: dev('androidstudio') },
     ],
@@ -398,10 +549,12 @@ export const techGroups: ToolGroup[] = [
     category: 'Backend & Real-Time',
     tools: [
       { name: 'Node.js', icon: dev('nodejs') },
-      { name: 'Express', icon: dev('express') },
-      { name: 'Flask', icon: dev('flask') },
+      { name: 'Express', icon: dev('express'), dark: true },
+      { name: 'Fastify', icon: dev('fastify'), dark: true },
+      { name: 'FastAPI', icon: dev('fastapi') },
+      { name: 'Flask', icon: dev('flask'), dark: true },
       { name: 'Hibernate', icon: dev('hibernate') },
-      { name: 'Socket.IO', icon: dev('socketio') },
+      { name: 'Socket.IO', icon: dev('socketio'), dark: true },
       { name: 'aiohttp', icon: `${SI}/aiohttp` },
       { name: 'WebSocket' },
       { name: 'REST APIs' },
@@ -410,13 +563,15 @@ export const techGroups: ToolGroup[] = [
   {
     category: 'AI & Machine Learning',
     tools: [
-      { name: 'OpenAI' },
+      { name: 'OpenAI', icon: 'https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.107.0/icons/openai.svg', dark: true },
       { name: 'Claude', icon: `${SI}/claude` },
-      { name: 'MCP', icon: `${SI}/modelcontextprotocol` },
-      { name: 'LiveKit', icon: `${SI}/livekit/151413` },
+      { name: 'Claude Code', icon: `${SI}/claudecode` },
+      { name: 'LangGraph', icon: `${SI}/langgraph` },
+      { name: 'MCP', icon: `${SI}/modelcontextprotocol`, dark: true },
+      { name: 'LiveKit', icon: `${SI}/livekit/151413`, dark: true },
       { name: 'Pinecone' },
       { name: 'scikit-learn', icon: dev('scikitlearn') },
-      { name: 'Pandas', icon: dev('pandas') },
+      { name: 'Pandas', icon: dev('pandas'), dark: true },
       { name: 'NumPy', icon: dev('numpy') },
       { name: 'Matplotlib', icon: dev('matplotlib') },
       { name: 'Seaborn' },
@@ -427,10 +582,15 @@ export const techGroups: ToolGroup[] = [
   {
     category: 'Data & Cloud',
     tools: [
+      { name: 'SQL Server', icon: dev('microsoftsqlserver') },
       { name: 'MySQL', icon: dev('mysql') },
+      { name: 'SQLite', icon: dev('sqlite') },
       { name: 'Firebase', icon: dev('firebase') },
       { name: 'Appwrite', icon: dev('appwrite') },
-      { name: 'AWS', icon: dev('amazonwebservices', 'original-wordmark') },
+      { name: 'Docker', icon: dev('docker') },
+      { name: 'Linux', icon: dev('linux') },
+      { name: 'Render', icon: `${SI}/render`, dark: true },
+      { name: 'AWS', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/amazonwebservices/amazonwebservices-original-wordmark.svg', dark: true },
       { name: 'Oracle Cloud', icon: dev('oracle') },
     ],
   },
@@ -441,11 +601,12 @@ export const techGroups: ToolGroup[] = [
       { name: 'Zapier', icon: `${SI}/zapier` },
       { name: 'Make', icon: `${SI}/make` },
       { name: 'Git', icon: dev('git') },
-      { name: 'GitHub', icon: dev('github') },
+      { name: 'GitHub', icon: dev('github'), dark: true },
+      { name: 'GitHub Actions', icon: dev('githubactions') },
       { name: 'Postman', icon: dev('postman') },
       { name: 'VS Code', icon: dev('vscode') },
       { name: 'NetBeans', icon: dev('netbeans') },
-      { name: 'Gradle', icon: dev('gradle') },
+      { name: 'Gradle', icon: dev('gradle'), dark: true },
     ],
   },
 ];
@@ -492,17 +653,17 @@ export const faqs: FaqItem[] = [
   {
     question: 'What services do you offer?',
     answer:
-      'AI and machine-learning solutions (RAG chatbots, NLP, predictive models), full-stack web development, mobile apps with React Native and Kotlin, and AI automation workflows with n8n, Zapier and Make.',
+      'AI agents and chatbots, full-stack websites and web apps, offline desktop software, mobile apps with React Native and Kotlin, and automation workflows with n8n, Zapier and Make.',
   },
   {
     question: 'Are you available for work?',
     answer:
-      "Yes. I'm currently an AI Automation Engineer intern at Innov8Smart and open to software engineering and AI roles, internships and freelance projects.",
+      "Yes. I'm currently an AI Engineer at Innov8Smart (remote) and take on freelance work. I'm open to software engineering and AI roles and to new client projects.",
   },
   {
     question: 'Which technologies do you work with?',
     answer:
-      'Mainly Python, Java, TypeScript and JavaScript, with React, React Native, Flask and Node.js, MySQL, Firebase and Appwrite for data, and OpenAI and Pinecone for AI features.',
+      'Mainly TypeScript, JavaScript, Python and Java, with React, Next.js, React Native, Node.js and FastAPI, SQL Server, MySQL and Firebase for data, and OpenAI, Claude, LangGraph and MCP for AI features.',
   },
   {
     question: 'How do you approach a new project?',
@@ -512,7 +673,7 @@ export const faqs: FaqItem[] = [
   {
     question: 'Can I see your code?',
     answer:
-      'Yes. Every project on this site links to its GitHub repository, and more of my work is on github.com/RizAhd.',
+      'Yes. Most projects here link to their GitHub repository, and more of my work is on github.com/RizAhd. Some client and company work is private, so those cards link to the live site where there is one.',
   },
   {
     question: 'How do we get started?',

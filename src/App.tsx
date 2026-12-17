@@ -22,9 +22,9 @@ function App() {
     <MotionConfig reducedMotion="user">
       <Nav theme={theme} onToggleTheme={toggleTheme} />
       <main className="relative z-10 overflow-x-clip">
-        {/* the portrait stays pinned beside these three, as in the original layout */}
+        <Hero />
+        {/* the portrait card stays pinned beside these two */}
         <PortraitStage>
-          <Hero />
           <Services />
           <About />
         </PortraitStage>

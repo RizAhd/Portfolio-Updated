@@ -123,35 +123,27 @@
   box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.05);
 }
 
-/* Tech-stack orbit: rings turn, logos counter-turn to stay upright. */
-@keyframes orbit-spin {
-  to {
-    transform: rotate(360deg);
+/* Tech-stack tiles: a soft brand glow wanders across the board. Opacity only, so it is safe with reduced motion. */
+@keyframes tile-glow {
+  0%,
+  16%,
+  100% {
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
   }
 }
-.orbit-ring {
-  animation: orbit-spin var(--orbit-speed, 40s) linear infinite;
-}
-.orbit-ring.reverse,
-.orbit-ring .orbit-item {
-  animation-direction: reverse;
-}
-.orbit-ring.reverse .orbit-item {
-  animation-direction: normal;
-}
-.orbit-item {
-  animation: orbit-spin var(--orbit-speed, 40s) linear infinite;
-}
-.orbit:hover .orbit-ring,
-.orbit:hover .orbit-item {
-  animation-play-state: paused;
-}
-/* Reduced motion: keep it turning, just three times slower. */
-@media (prefers-reduced-motion: reduce) {
-  .orbit-ring,
-  .orbit-item {
-    animation-duration: calc(var(--orbit-speed, 40s) * 3);
-  }
+.integration-tile::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border: 1px solid var(--brand);
+  border-radius: inherit;
+  background: color-mix(in srgb, var(--brand) 9%, transparent);
+  opacity: 0;
+  pointer-events: none;
+  animation: tile-glow 12s ease-in-out var(--glow-delay, 0s) infinite;
 }
 
 html.lenis,

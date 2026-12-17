@@ -5,7 +5,9 @@ import { contact, profile, services } from '@/data/portfolio';
 import { Container, PillButton, Reveal, SectionHeader } from './primitives';
 
 const field =
-  'w-full rounded-full border border-transparent bg-soft px-5 text-sm text-ink placeholder:text-muted-ink outline-none transition-colors focus:border-brand';
+  'block w-full border border-transparent bg-soft px-5 text-base text-ink sm:text-sm placeholder:text-muted-ink outline-none transition-colors focus:border-brand';
+/** One-line fields are pills; the message box uses the same corner radius (half their height). */
+const line = `${field} h-11 rounded-full`;
 const label = 'mb-2 block text-xs font-medium text-brand';
 
 /** No server behind GitHub Pages: the form opens the visitor's email app with the message ready. */
@@ -26,15 +28,17 @@ export const Contact = () => {
   };
 
   return (
-    <section id="contact" className="scroll-mt-24 py-24 md:py-32">
-      <Container className="grid items-center gap-16 md:grid-cols-2">
-        <Reveal className="relative mx-auto w-[min(70vw,20rem)] md:w-[min(100%,21rem)]">
-          <div className="aspect-[5/7] overflow-hidden rounded-2xl bg-soft shadow-2xl shadow-black/10">
+    <section id="contact" className="scroll-mt-9 py-16 sm:scroll-mt-1 sm:py-24 md:-scroll-mt-4 md:py-32">
+      <Container className="grid items-center gap-8 sm:gap-16 md:grid-cols-2">
+        <Reveal className="relative mx-auto w-full sm:w-80 md:w-[min(100%,21rem)]">
+          <div className="aspect-[3/2] overflow-hidden sm:aspect-[5/7] rounded-2xl bg-soft shadow-2xl shadow-black/10">
             <img
-              src={profile.photo}
-              alt={`Portrait of ${profile.name}`}
+              src={profile.photos.contact}
+              alt={`Illustration of ${profile.name} waving hello`}
               loading="lazy"
-              className="size-full object-cover object-[50%_22%]"
+              className="size-full object-cover object-[50%_4%]"
+              width={1000}
+              height={1400}
             />
           </div>
         </Reveal>
@@ -45,13 +49,13 @@ export const Contact = () => {
             intro="Let's build something impactful together, whether it's an AI product, a web or mobile app, or your next big idea."
           />
           <Reveal delay={0.1}>
-            <form onSubmit={onSubmit} className="mt-10 space-y-5">
+            <form onSubmit={onSubmit} className="mt-8 space-y-5 sm:mt-10">
               <div className="grid gap-5 sm:grid-cols-2">
                 <div>
                   <label htmlFor="c-name" className={label}>
                     Name
                   </label>
-                  <input id="c-name" name="name" required autoComplete="name" placeholder="Your name" className={`${field} h-11`} />
+                  <input id="c-name" name="name" required autoComplete="name" placeholder="Your name" className={line} />
                 </div>
                 <div>
                   <label htmlFor="c-email" className={label}>
@@ -64,16 +68,16 @@ export const Contact = () => {
                     required
                     autoComplete="email"
                     placeholder="you@example.com"
-                    className={`${field} h-11`}
+                    className={line}
                   />
                 </div>
               </div>
               <div>
                 <label htmlFor="c-service" className={label}>
-                  Service needed ?
+                  Service needed
                 </label>
                 <div className="relative">
-                  <select id="c-service" name="service" defaultValue="" className={`${field} h-11 cursor-pointer appearance-none pr-10`}>
+                  <select id="c-service" name="service" defaultValue="" className={`${line} cursor-pointer appearance-none pr-10`}>
                     <option value="">Select…</option>
                     {services.map((s) => (
                       <option key={s.title} value={s.title}>
@@ -96,7 +100,7 @@ export const Contact = () => {
                   required
                   rows={5}
                   placeholder="Hi Riflan, I'd like to talk about…"
-                  className={`${field} resize-y rounded-2xl py-4`}
+                  className={`${field} min-h-32 resize-y rounded-[1.375rem] py-3 leading-relaxed`}
                 />
               </div>
               <div className="flex flex-wrap items-center gap-4 pt-1">
