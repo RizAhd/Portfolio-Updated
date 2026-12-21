@@ -13,6 +13,10 @@ export interface Project {
   tag: string;
   /** Shown as a full-width card in the home page's featured stack. */
   featured?: boolean;
+  /** Has its own case-study page at /projects/<slug> (see case-studies.ts). */
+  slug?: string;
+  /** Screenshot for the case-study card. */
+  cover?: string;
 }
 
 export interface SkillGroup {
@@ -139,10 +143,13 @@ export const projects: Project[] = [
     tag: 'Website',
     title: 'Bluemoon Engineering',
     description:
-      '25-page, mobile-first website for a CIDA-registered construction company, with project pages, a gallery, quote forms and light and dark themes, deployed through GitHub Actions.',
-    stack: ['Next.js', 'React', 'TypeScript', 'CSS', 'GitHub Actions'],
+      '20-page, mobile-first website for a CIDA-registered construction contractor, with service and project pages, a gallery, quote forms and light and dark themes.',
+    stack: ['Next.js', 'React', 'TypeScript', 'CSS', 'Web3Forms', 'GitHub Actions'],
     live: 'https://bluemoonengineering.lk',
+    repo: 'https://github.com/RizAhd/Bluemoon-Private-limited-Website',
     note: 'Client project',
+    slug: 'bluemoon-engineering',
+    cover: '/projects/bluemoon-engineering/d01-home.webp',
   },
   {
     no: '07',
@@ -157,13 +164,40 @@ export const projects: Project[] = [
     tag: 'Website',
     title: 'Mr Adventure Tours',
     description:
-      'Production marketing website for a Sri Lankan tours and rentals business, with WhatsApp booking.',
-    stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Framer Motion', 'GitHub Pages'],
+      '49-page static website for a Sri Lankan taxi, safari and rental business, with a page for every route and destination and every booking sent to WhatsApp.',
+    stack: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Framer Motion', 'GA4', 'GitHub Actions'],
     live: 'https://mradventure.lk',
     note: 'Client project',
+    slug: 'mr-adventure',
+    cover: '/projects/mr-adventure/d01-home.webp',
   },
   {
     no: '09',
+    tag: 'Website',
+    title: 'REDAC & Associates',
+    description:
+      '25-page website for an Australian tax and accounting firm, with eight service pages, a booking calendar and scroll animation, all driven by one content file.',
+    stack: ['React', 'Vite', 'GSAP', 'Lenis', 'CSS', 'GitHub Pages'],
+    live: 'https://rizahd.github.io/Redac-Web/',
+    repo: 'https://github.com/RizAhd/Redac-Web',
+    note: 'Client project',
+    slug: 'redac',
+    cover: '/projects/redac/d01-home.webp',
+  },
+  {
+    no: '10',
+    tag: 'Website',
+    title: 'Zyflo Tech',
+    description:
+      'Website for my digital studio: six static pages, seven services, a WhatsApp-first enquiry flow, scroll-driven motion and SEO written at build time.',
+    stack: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'GSAP', 'Playwright', 'Cloudflare'],
+    live: 'https://zyflo.tech',
+    note: 'My studio',
+    slug: 'zyflo-tech',
+    cover: '/projects/zyflo-tech/d01-home.webp',
+  },
+  {
+    no: '11',
     tag: 'Web App',
     title: 'Booksy: Online Book Marketplace',
     description:
@@ -172,7 +206,7 @@ export const projects: Project[] = [
     repo: 'https://github.com/RizAhd/Booksy',
   },
   {
-    no: '10',
+    no: '12',
     tag: 'Mobile App',
     title: 'Replate: Food Rescue App',
     description:
@@ -181,7 +215,7 @@ export const projects: Project[] = [
     repo: 'https://github.com/RizAhd/Replate',
   },
   {
-    no: '11',
+    no: '13',
     tag: 'Full-Stack',
     title: 'PingMe: Real-Time Chat',
     description:
@@ -190,7 +224,7 @@ export const projects: Project[] = [
     repo: 'https://github.com/RizAhd/PingMe-Real-time-Chat-Application',
   },
   {
-    no: '12',
+    no: '14',
     tag: 'AI Chatbot',
     title: 'Medi Guide Chatbot',
     description:
@@ -199,7 +233,7 @@ export const projects: Project[] = [
     repo: 'https://github.com/RizAhd/Medi-Guide-Chat-Bot',
   },
   {
-    no: '13',
+    no: '15',
     tag: 'AI Research',
     title: 'Universal Research Assistant',
     description:
@@ -208,7 +242,7 @@ export const projects: Project[] = [
     repo: 'https://github.com/RizAhd/reasearch-asistant',
   },
   {
-    no: '14',
+    no: '16',
     tag: 'Mobile App',
     title: 'Qiera: Real Estate App',
     description:
@@ -217,7 +251,7 @@ export const projects: Project[] = [
     repo: 'https://github.com/RizAhd/Qiera',
   },
   {
-    no: '15',
+    no: '17',
     tag: 'Mobile App',
     title: 'Cinemax: Movie App',
     description:
@@ -226,7 +260,7 @@ export const projects: Project[] = [
     repo: 'https://github.com/RizAhd/cinemax-movie-app',
   },
   {
-    no: '16',
+    no: '18',
     tag: 'Machine Learning',
     title: 'Heart Disease Prediction',
     description:
@@ -235,16 +269,7 @@ export const projects: Project[] = [
     repo: 'https://github.com/RizAhd/Heart-Disease-Prediction',
   },
   {
-    no: '17',
-    tag: 'Website',
-    title: 'Bluemoon Private Limited',
-    description:
-      'Corporate website for Bluemoon Private Limited: a clean, responsive marketing front-end.',
-    stack: ['HTML', 'CSS', 'JavaScript'],
-    repo: 'https://github.com/RizAhd/Bluemoon-Private-limited-Website',
-  },
-  {
-    no: '18',
+    no: '19',
     tag: 'Full-Stack',
     title: 'Momento: To-Do App',
     description: 'Full-stack productivity to-do application with a relational backend.',
@@ -252,7 +277,7 @@ export const projects: Project[] = [
     repo: 'https://github.com/RizAhd/momento-todo-app',
   },
   {
-    no: '19',
+    no: '20',
     tag: 'Desktop App',
     title: 'Z Gen Cinema Reservation',
     description:

@@ -55,7 +55,16 @@ export const Footer = () => (
         <p>
           © {profile.year} {profile.name}. All rights reserved.
         </p>
-        <a href="#home" className="flex items-center gap-2 hover:underline">
+        <a
+          href="#home"
+          onClick={(e) => {
+            // on a case-study page, back to the top of that page
+            if (window.location.pathname === '/') return;
+            e.preventDefault();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }}
+          className="flex items-center gap-2 hover:underline"
+        >
           <span className="grid size-7 place-items-center rounded-full bg-brand-ink text-brand">
             <Logo aria-hidden="true" className="h-3 w-auto" />
           </span>

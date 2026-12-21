@@ -1,14 +1,16 @@
 import { AnimatePresence, motion, useMotionValue, useSpring } from 'framer-motion';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { useState, type PointerEvent } from 'react';
 import { GithubIcon } from '@/components/brand-icons';
 import { projects, type Project } from '@/data/portfolio';
-import { Container, PillButton, SectionHeader, SwipeHint } from './primitives';
+import { Container, PillButton, Reveal, SectionHeader, SwipeHint } from './primitives';
 import { SWIPE_ITEM, SWIPE_ROW } from './swipe';
 import { EASE } from './motion';
 
 const featured = projects.filter((p) => p.featured);
-const rest = projects.filter((p) => !p.featured);
+/** Work with its own case-study page, shown as screenshot cards. */
+const studies = projects.filter((p) => p.slug && p.cover && !p.featured);
+const rest = projects.filter((p) => !p.featured && !studies.includes(p));
 
 /** Each featured card gets its own colour field in place of a cover photo. */
 const ART = [
@@ -19,9 +21,12 @@ const ART = [
   { base: '#0a0d1c', a: '#1f45e6', b: '#f2a541', c: '#6d4bff' },
 ];
 
-/** Where a card leads: the live site first, then the code. Private work has no link. */
-const linkOf = (p: Project) => p.live ?? p.repo;
-const linkProps = (p: Project) => ({ href: linkOf(p), ...(linkOf(p) ? { target: '_blank', rel: 'noreferrer' } : {}) });
+/** Where a card leads: its case study, else the live site, else the code. Private work has no link. */
+const linkOf = (p: Project) => (p.slug ? `/projects/${p.slug}` : (p.live ?? p.repo));
+const linkProps = (p: Project) => ({
+  href: linkOf(p),
+  ...(linkOf(p) && !p.slug ? { target: '_blank', rel: 'noreferrer' } : {}),
+});
 
 export const Projects = () => {
   const [showAll, setShowAll] = useState(false);
@@ -41,7 +46,22 @@ export const Projects = () => {
           ))}
         </div>
 
-        <div className="mt-6 flex justify-center sm:mt-4">
+        {studies.length ? (
+          <div className="mt-14 sm:mt-16">
+            <Reveal className="flex flex-wrap items-end justify-between gap-3">
+              <h3 className="font-display-caps text-[clamp(2rem,4vw,2.75rem)] font-semibold text-ink">Live client work</h3>
+              <p className="text-sm text-muted-ink">Open a site for the full case study</p>
+            </Reveal>
+            <SwipeHint className="mt-5">Swipe through {studies.length} sites</SwipeHint>
+            <ul className={`grid gap-5 sm:mt-8 sm:grid-cols-2 ${SWIPE_ROW}`}>
+              {studies.map((project, i) => (
+                <StudyCard key={project.no} project={project} index={i} />
+              ))}
+            </ul>
+          </div>
+        ) : null}
+
+        <div className="mt-10 flex justify-center sm:mt-12">
           <PillButton onClick={() => setShowAll((v) => !v)} aria-expanded={showAll} aria-controls="all-projects">
             {showAll ? 'Show fewer projects' : 'Browse all projects'}
           </PillButton>
@@ -147,8 +167,8 @@ const FeaturedCard = ({ project, index }: { project: Project; index: number }) =
           <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-3 pt-6 sm:mt-0 sm:pt-8">
             {linkOf(project) ? (
               <span className="inline-flex items-center gap-2 rounded-full bg-inverse px-5 py-2.5 text-sm font-medium text-inverse-ink transition-transform group-hover:-translate-y-0.5">
-                {project.live ? null : <GithubIcon className="size-4" />}
-                {project.live ? 'Visit live site' : 'View on GitHub'}
+                {project.slug || project.live ? null : <GithubIcon className="size-4" />}
+                {project.slug ? 'View case study' : project.live ? 'Visit live site' : 'View on GitHub'}
                 <ArrowUpRight className="size-4" />
               </span>
             ) : null}
@@ -185,6 +205,42 @@ const ProjectTile = ({ project }: { project: Project }) => (
       <p className="mt-3 text-sm leading-relaxed text-ink-soft">{project.description}</p>
       {project.note ? <p className="mt-3 text-sm font-medium text-brand">{project.note}</p> : null}
       <p className="mt-auto pt-5 text-xs text-muted-ink">{project.stack.join(' · ')}</p>
+    </a>
+  </motion.li>
+);
+
+/** Screenshot card for a project with its own case-study page. */
+const StudyCard = ({ project, index }: { project: Project; index: number }) => (
+  <motion.li
+    className={SWIPE_ITEM}
+    initial={{ opacity: 0, y: 24 }}
+    whileInView={{ opacity: 1, y: 0 }}
+    viewport={{ once: true }}
+    transition={{ duration: 0.7, delay: (index % 2) * 0.08, ease: EASE }}
+  >
+    <a href={`/projects/${project.slug}`} className="group flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-soft">
+      <div className="relative overflow-hidden border-b border-line">
+        <img
+          src={project.cover}
+          alt={`${project.title} home page`}
+          width={1440}
+          height={900}
+          loading="lazy"
+          className="aspect-[16/10] w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]"
+        />
+        <span className="absolute top-4 left-4 rounded-full bg-page/90 px-3 py-1 text-xs text-ink backdrop-blur">{project.tag}</span>
+      </div>
+      <div className="flex flex-1 flex-col p-6 sm:p-7">
+        <h4 className="flex items-start justify-between gap-3 font-display-caps text-[1.75rem] leading-tight font-semibold text-ink">
+          {project.title}
+          <ArrowRight className="mt-1 size-5 shrink-0 text-muted-ink transition-transform group-hover:translate-x-1 group-hover:text-brand" />
+        </h4>
+        <p className="mt-2 text-sm leading-relaxed text-ink-soft">{project.description}</p>
+        <p className="mt-auto flex flex-wrap items-center gap-x-4 gap-y-1 pt-5 text-xs text-muted-ink">
+          <span className="font-medium text-brand">View case study</span>
+          {project.live ? <span>{new URL(project.live).host}</span> : null}
+        </p>
+      </div>
     </a>
   </motion.li>
 );

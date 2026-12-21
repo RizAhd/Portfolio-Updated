@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { contact, navLinks, profile } from '@/data/portfolio';
 import { WhatsappIcon } from '@/components/brand-icons';
 import { useActiveSection } from '@/hooks/use-active-section';
+import { usePath } from '@/lib/router';
 import type { Theme } from '@/hooks/use-theme';
 import { Logo } from './logo';
 import { ThemeSwitch } from './theme-switch';
@@ -22,7 +23,10 @@ interface NavProps {
 export const Nav = ({ theme, onToggleTheme }: NavProps) => {
   const [open, setOpen] = useState(false);
   const phoneRef = useRef<HTMLDivElement>(null);
-  const active = useActiveSection(sections);
+  const onHome = usePath() === '/';
+  const section = useActiveSection(sections);
+  // a case-study page belongs under Projects
+  const active = onHome ? section : '#projects';
 
   useEffect(() => {
     if (!open) return;
